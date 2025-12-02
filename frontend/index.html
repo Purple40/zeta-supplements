@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZETA SUPPLEMENTS - Suplementos y Ropa Deportiva</title>
+    <meta name="description" content="Tienda online de suplementos deportivos y ropa de gimnasio. Old-school bodybuilding style.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navigation -->
+    <header class="header" id="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-content">
+                    <div class="header-contact">
+                        <span>📞 +598 XX XXX XXX</span>
+                        <span>📧 contacto@zetasupplements.com</span>
+                    </div>
+                    <div class="header-info">
+                        <span class="promo-text">🔥 ENVÍO GRATIS en compras mayores a $3000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <nav class="navbar">
+            <div class="container">
+                <div class="navbar-content">
+                    <div class="logo">
+                        <h1>ZETA<span class="logo-accent">SUPPLEMENTS</span></h1>
+                        <p class="logo-tagline">OLD SCHOOL BODYBUILDING</p>
+                    </div>
+                    
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="#home" class="nav-link active">INICIO</a></li>
+                        <li class="dropdown">
+                            <a href="#productos" class="nav-link">PRODUCTOS</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#productos?cat=proteinas">Proteínas</a></li>
+                                <li><a href="#productos?cat=pre_entreno">Pre-Entreno</a></li>
+                                <li><a href="#productos?cat=creatina">Creatina</a></li>
+                                <li><a href="#productos?cat=aminoacidos">Aminoácidos</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#ropa" class="nav-link">ROPA</a></li>
+                        <li><a href="#implementos" class="nav-link">IMPLEMENTOS</a></li>
+                        <li><a href="#contacto" class="nav-link">CONTACTO</a></li>
+                    </ul>
+                    
+                    <div class="nav-actions">
+                        <button class="search-btn" id="searchBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                        <button class="cart-btn" id="cartBtn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-content">
+            <button class="search-close" id="searchClose">&times;</button>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar productos..." autocomplete="off">
+                <button class="search-submit">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="container">
+                <div class="hero-text">
+                    <h2 class="hero-subtitle">NO PAIN, NO GAIN</h2>
+                    <h1 class="hero-title">CONSTRUYE TU<br><span class="hero-title-accent">LEGADO</span></h1>
+                    <p class="hero-description">Suplementos de calidad premium para verdaderos guerreros del hierro</p>
+                    <div class="hero-buttons">
+                        <a href="#productos" class="btn btn-primary">VER PRODUCTOS</a>
+                        <a href="#ofertas" class="btn btn-secondary">OFERTAS</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>SCROLL</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products" id="ofertas">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">PRODUCTOS <span class="text-accent">DESTACADOS</span></h2>
+                <p class="section-subtitle">Los más vendidos del mes</p>
+            </div>
+            
+            <div class="products-grid" id="featuredProducts">
+                <!-- Los productos se cargarán dinámicamente -->
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Cargando productos...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">CATEGORÍAS</h2>
+                <p class="section-subtitle">Encuentra lo que necesitas</p>
+            </div>
+            
+            <div class="categories-grid">
+                <a href="#productos?cat=proteinas" class="category-card">
+                    <div class="category-icon">💪</div>
+                    <h3>PROTEÍNAS</h3>
+                    <p>Whey, Caseína, Veganas</p>
+                </a>
+                
+                <a href="#productos?cat=pre_entreno" class="category-card">
+                    <div class="category-icon">⚡</div>
+                    <h3>PRE-ENTRENO</h3>
+                    <p>Energía explosiva</p>
+                </a>
+                
+                <a href="#productos?cat=creatina" class="category-card">
+                    <div class="category-icon">🔥</div>
+                    <h3>CREATINA</h3>
+                    <p>Fuerza y masa muscular</p>
+                </a>
+                
+                <a href="#productos?cat=aminoacidos" class="category-card">
+                    <div class="category-icon">🧬</div>
+                    <h3>AMINOÁCIDOS</h3>
+                    <p>BCAAs y más</p>
+                </a>
+                
+                <a href="#ropa" class="category-card">
+                    <div class="category-icon">👕</div>
+                    <h3>ROPA</h3>
+                    <p>Estilo old-school</p>
+                </a>
+                
+                <a href="#implementos" class="category-card">
+                    <div class="category-icon">🏋️</div>
+                    <h3>IMPLEMENTOS</h3>
+                    <p>Accesorios de gym</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Products Section -->
+    <section class="all-products" id="productos">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">TODOS LOS <span class="text-accent">PRODUCTOS</span></h2>
+                <div class="products-filters">
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">Todas las categorías</option>
+                        <option value="proteinas">Proteínas</option>
+                        <option value="pre_entreno">Pre-Entreno</option>
+                        <option value="creatina">Creatina</option>
+                        <option value="aminoacidos">Aminoácidos</option>
+                        <option value="ropa">Ropa</option>
+                        <option value="implementos">Implementos</option>
+                    </select>
+                    
+                    <select id="sortFilter" class="filter-select">
+                        <option value="featured">Destacados</option>
+                        <option value="price-asc">Precio: Menor a Mayor</option>
+                        <option value="price-desc">Precio: Mayor a Menor</option>
+                        <option value="name">Nombre A-Z</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="allProducts">
+                <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Cargando productos...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">¿POR QUÉ <span class="text-accent">ZETA?</span></h2>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>ENVÍO GRATIS</h3>
+                    <p>En compras mayores a $3000 a todo Uruguay</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>10% OFF</h3>
+                    <p>Pagando por transferencia bancaria</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>CALIDAD GARANTIZADA</h3>
+                    <p>Productos importados de primera calidad</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>PRECIOS COMPETITIVOS</h3>
+                    <p>Los mejores precios del mercado uruguayo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contacto">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>CONTACTO</h2>
+                    <p class="contact-description">¿Tenés dudas? Escribinos y te respondemos a la brevedad.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>contacto@zetasupplements.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div>
+                                <h4>Teléfono</h4>
+                                <p>+598 XX XXX XXX</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div>
+                                <h4>Ubicación</h4>
+                                <p>Montevideo, Uruguay</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link">Instagram</a>
+                        <a href="#" class="social-link">Facebook</a>
+                        <a href="#" class="social-link">WhatsApp</a>
+                    </div>
+                </div>
+                
+                <div class="contact-form-container">
+                    <form class="contact-form" id="contactForm">
+                        <input type="text" placeholder="Nombre" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="tel" placeholder="Teléfono">
+                        <textarea placeholder="Mensaje" rows="5" required></textarea>
+                        <button type="submit" class="btn btn-primary">ENVIAR MENSAJE</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ZETA SUPPLEMENTS</h3>
+                    <p>Tu tienda de confianza para suplementos y ropa deportiva en Uruguay.</p>
+                    <p class="footer-tagline">OLD SCHOOL BODYBUILDING SINCE 2024</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>NAVEGACIÓN</h4>
+                    <ul>
+                        <li><a href="#home">Inicio</a></li>
+                        <li><a href="#productos">Productos</a></li>
+                        <li><a href="#ropa">Ropa</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>CATEGORÍAS</h4>
+                    <ul>
+                        <li><a href="#productos?cat=proteinas">Proteínas</a></li>
+                        <li><a href="#productos?cat=pre_entreno">Pre-Entreno</a></li>
+                        <li><a href="#productos?cat=creatina">Creatina</a></li>
+                        <li><a href="#productos?cat=ropa">Ropa</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>INFORMACIÓN</h4>
+                    <ul>
+                        <li><a href="#envios">Envíos</a></li>
+                        <li><a href="#pagos">Métodos de Pago</a></li>
+                        <li><a href="#devoluciones">Devoluciones</a></li>
+                        <li><a href="#terminos">Términos y Condiciones</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 ZETA SUPPLEMENTS. Todos los derechos reservados.</p>
+                <p>Hecho con 💪 en Uruguay</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>CARRITO</h3>
+            <button class="cart-close" id="cartClose">&times;</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <p>Tu carrito está vacío</p>
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>TOTAL:</span>
+                <span class="cart-total-amount" id="cartTotal">$0</span>
+            </div>
+            <button class="btn btn-primary btn-block" id="checkoutBtn">FINALIZAR COMPRA</button>
+            <a href="#productos" class="btn btn-secondary btn-block">SEGUIR COMPRANDO</a>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/productos.js"></script>
+    <script src="js/carrito.js"></script>
+</body>
+</html>
